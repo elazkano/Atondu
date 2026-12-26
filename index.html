@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#626ba5">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icono-180.png?v=9"><link rel="icon" href="icono-192.png?v=9">
+<link rel="apple-touch-icon" href="icono-180.png?v=11"><link rel="icon" href="icono-192.png?v=11">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atondu">
 <link rel="preload" href="imbue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -733,7 +733,7 @@ function ics(){const Z=s=>s.replace(/-/g,''),st=new Date().toISOString().replace
 const mugi=matchMedia('(prefers-reduced-motion:reduce)');
 const agurra=()=>{const h=new Date().getHours();return h>=6&&h<14?[L('Egun on','Buenos días'),0]:h>=14&&h<20?[L('Arratsalde on','Buenas tardes'),.18]:[L('Gabon','Buenas noches'),.92]};
 /* agurra bi lerrotan: agurra eta izena. Izen luzeekin, letra txikitu egiten da */
-function lerroak(ag,n,W){const x=document.createElement('canvas').getContext('2d');x.font='400 100px Imbue';const l=n?[ag+',',n]:[ag],z=innerWidth>=900?84:Math.min(64,innerWidth*.162);return[l,Math.min(z,W/Math.max(...l.map(t=>x.measureText(t).width))*98)]}
+function lerroak(ag,n,W){const x=document.createElement('canvas').getContext('2d');x.font='400 100px Imbue';const l=n?[ag+',',n]:[ag],z=innerWidth>=900?104:Math.min(82,innerWidth*.205);return[l,Math.min(z,W/Math.max(...l.map(t=>x.measureText(t).width))*98)]}
 function sarrera(){const d=today(),[ag,n0]=agurra(),n=izena(),w=aste(d);let lehen=true;try{lehen=localStorage.getItem('egunargi-sarrera')!==d;localStorage.setItem('egunargi-sarrera',d)}catch{}
  $('#sar')?.remove();const s=document.createElement('div');s.id='sar';s.className=lehen?'':'az';
  s.innerHTML=`${horma(1)}<div class="bel"></div><div class="goi"><span>${egL(d)}</span><span>${w?L(w+'. astea','Semana '+w):''}</span></div><div class="beh_"><h1 class="agur im" aria-label="${esc(ag+(n?', '+n:''))}"></h1><hr><div class="oin"><p><b>${dL(d)}</b>${esc(eguneko())}</p>${lehen?`<button class="btn">${L('Sartu','Entrar')}</button>`:''}</div></div>`;
