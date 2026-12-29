@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fcfbfc">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icono-180.png?v=20"><link rel="icon" href="icono-192.png?v=20">
+<link rel="apple-touch-icon" href="icono-180.png?v=21"><link rel="icon" href="icono-192.png?v=21">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atondu">
 <link rel="preload" href="imbue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -601,6 +601,11 @@ dialog .auk .txipak{margin-top:12px}dialog .txipak button svg.i{width:17px;heigh
 @media(min-width:900px) and (min-height:560px){.jkz{left:28px;right:28px;bottom:26px}.jkr{min-height:44px;grid-template-columns:minmax(0,1fr) repeat(var(--jn),68px)}.jki,.jkc{min-height:42px}.jki{padding:7px 10px 7px 0}.jki b{font-size:14px}.jkc i{width:21px;height:21px;border-radius:7px}.jkc svg.i{width:13px;height:13px}.jkc:not(:disabled):hover i{box-shadow:inset 0 0 0 1.4px var(--ink)}.jki:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.jkd .jkg{margin-top:0}.jkd .bi_{grid-template-columns:1fr}.jkd .bi_ .krt>span{flex-direction:row;align-items:center}.jkl{font-size:13px}dialog .jkr{grid-template-columns:minmax(0,1fr) repeat(var(--jn),44px)}.jkq{grid-template-columns:auto 300px;align-items:center;justify-content:space-between}dialog .jkq{grid-template-columns:1fr}}
 @media(min-width:900px) and (min-height:560px) and (max-width:1179px){.jkd aside{display:block;order:-1}.jkd .bi_{grid-template-columns:1fr 1fr}}
 @media(max-width:374px){.jkr{grid-template-columns:minmax(0,1fr) repeat(var(--jn),37px)}.jkr.bur,.jkr.bur button{font-size:11px;letter-spacing:-.01em}.jki b{font-size:13.5px}}
+
+/* v21: Zirrikitua. Testuaren azpiko tonua irudian bertan doa; ez dago geruzarik gainean */
+.horma,.horma[data-g]{background:linear-gradient(168deg,var(--z0,#6161ab),var(--z1,#423a76) 38%,var(--z2,#793f76) 62%,var(--z3,#b95a7d))}.horma[data-gau]{background:linear-gradient(#2b3468,#1d2149 45%,#33295c 75%,#55407b)}
+.txa,.epe,.hero{background:var(--z1,#5a579f)}#sar{background:var(--z1,#423a76)}.txa .bel,.hero .bel,.epe .bel,#sar .bel,#has .bel{background:none}
+#nav button.gau_{background:var(--z1,#5a579f)}#nav .gau_ .horma{z-index:-1}#nav .gau_[aria-current]{box-shadow:0 0 0 2px #f5f3f7,0 0 0 3.500px var(--ze,#7a80c4)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -655,7 +660,7 @@ const PEC1=()=>isU()?'PEC':'Entrega',PECp=()=>isU()?L('PEC entregak','Entregas d
 const TERMO=[{name:'1. lauhilekoa 2026/27',start:'2026-09-07',end:'2027-01-29',x:[]},{name:'2. lauhilekoa 2026/27',start:'2027-02-01',end:'2027-06-30',x:[]}];
 const TERMS=[{name:'1. lauhilekoa 2026/27',start:'2026-10-01',end:'2027-02-12',x:['2027-01-25','2027-01-29','2027-02-08','2027-02-12']},{name:'2. lauhilekoa 2026/27',start:'2027-02-16',end:'2027-06-11',x:['2027-05-24','2027-05-28','2027-06-07','2027-06-11']}];
 /* aurreikuspena (AU, AUP) eta oraingo plana (OIN): proposamenak kalkulatzeko, ezer gorde gabe */
-const VN='20';let AU=null,AUP=null,OIN=null;const lehen=s=>AUP?.[s.id]||+s.prio||2;
+const VN='21';let AU=null,AUP=null,OIN=null;const lehen=s=>AUP?.[s.id]||+s.prio||2;
 const cfg=()=>({...DEF,...S.config.main,...(AU||{}),slots:{...DEF.slots,...S.config.main?.slots}}),terms=()=>S.config.terms?.list||(isU()?TERMS:TERMO);
 const tN=t=>{const m=String(t.name).match(/^(\d)\s*(?:\.er|\.º|\.)\s*(?:cuatrimestre|lauhilekoa)\s*(.*)$/i);return m?L(`${m[1]}. lauhilekoa ${m[2]}`,`${m[1]===`1`?'1.er':m[1]+'.º'} cuatrimestre ${m[2]}`):t.name};
 const PAL=['#94588f','#5571c0','#cc6156','#b0743a','#4a8290','#474b8e','#bd5f86','#656a80'];
@@ -833,38 +838,6 @@ const IC={proi:'<path d="M4 6.500h6M4 12h11M4 17.500h7"/><circle cx="13.500" cy=
  eza:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/>',bil:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',ez:'<path d="M14.500 5.500L8 12l6.500 6.500"/>',es:'<path d="M9.500 5.500L16 12l-6.500 6.500"/>',be:'<path d="M5.500 9.500L12 16l6.500-6.500"/>',itx:'<path d="M6 6l12 12M18 6L6 18"/>',
  play:'<path d="M7 4.200v15.600L20 12z"/>',fok:'<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.800M9.500 3h5"/>',ken:'<path d="M6 12h12"/>',plu:'<path d="M12 6v12M6 12h12"/>',ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',lan:'<rect x="4" y="4" width="16" height="16" rx="4.500"/><path d="M8.300 12.300l2.600 2.500 4.900-5.300"/>',edi:'<path d="M4.500 19.500l1-4.200L16 4.800a1.900 1.900 0 0 1 2.700 0l.5.500a1.900 1.900 0 0 1 0 2.700L8.700 18.500z"/>'};
 const ic=k=>`<svg class="i i-${k}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
-/* argia: Goiznabar, zeta bezala tolestuta eta astiro mugitzen. WebGL motor bakarra; alea geldia da eta kartelaren ertz berak ditu.
-   n: 0 eguna, 1 gaua. Argiak hatzari eta korritzeari apur bat jarraitzen die */
-const orduN=()=>{const h=new Date().getHours();return h>=6&&h<14?0:h>=14&&h<20?.1:.5};
-const horma=(n=orduN())=>`<div class="horma" data-n="${n}" data-g="${n>.5?1:0}"><canvas class="arg" width="320" height="460"></canvas></div>`;
-const argia=(()=>{let gl=null,cv=null,U={},ber=0,bizi=false,hutsa=false,px=0,py=0,tx=0,ty=0;const W=320,H=460,geldi=matchMedia('(prefers-reduced-motion:reduce)');
- const has=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;try{gl=cv.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true})}catch{}if(!gl){hutsa=true;return}
-  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null});
-  const sh=(t,c)=>{const h=gl.createShader(t);gl.shaderSource(h,c);gl.compileShader(h);return h},p=gl.createProgram();
-  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
-  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform float T,N;uniform vec2 P;
-vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
-float g(vec2 p){vec2 i=floor(p),f=fract(p),s=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(dot(h2(i),f),dot(h2(i+vec2(1,0)),f-vec2(1,0)),s.x),mix(dot(h2(i+vec2(0,1)),f-vec2(0,1)),dot(h2(i+vec2(1,1)),f-vec2(1,1)),s.x),s.y);}
-float H(vec2 p){float t=T*.46,a=g(p*.42+vec2(.10*t,-.07*t)),b=g(p*.5+vec2(7.3-.08*t,2.1+.09*t));float m=.62+.55*g(p*vec2(.35,.7)+vec2(3.7,.12*t));
-return m*(.40*sin(p.y*3.5+3.6*a+.62*t)+.17*sin(p.y*6.4-3.4*b-.52*t+1.3))+.55*a;}
-vec3 gz(float y){vec3 c=mix(vec3(.667,.733,.918),vec3(.561,.635,.871),smoothstep(-.12,.26,y));c=mix(c,vec3(.525,.549,.812),smoothstep(.2,.5,y));c=mix(c,vec3(.624,.537,.769),smoothstep(.44,.68,y));c=mix(c,vec3(.788,.573,.718),smoothstep(.62,.84,y));return mix(c,vec3(.918,.678,.655),smoothstep(.8,1.12,y));}
-vec3 il(float y){vec3 c=mix(vec3(.384,.420,.647),vec3(.306,.337,.573),smoothstep(-.12,.28,y));c=mix(c,vec3(.263,.271,.494),smoothstep(.22,.54,y));c=mix(c,vec3(.314,.259,.471),smoothstep(.5,.72,y));c=mix(c,vec3(.447,.310,.482),smoothstep(.66,.88,y));return mix(c,vec3(.690,.459,.494),smoothstep(.86,1.16,y));}
-void main(){vec2 p=(u-.5)*vec2(1.15,2.05);float a=-.62;p=vec2(p.x*cos(a)-p.y*sin(a),p.x*sin(a)+p.y*cos(a))*1.12+P*.5;
-const float e=.04;float h=H(p),hx=H(p+vec2(e,0))-h,hy=H(p+vec2(0,e))-h;vec2 G=vec2(hx,hy)/e;
-float y=u.y+.135*h+.24*g(u*vec2(.9,1.1)+vec2(.030*T,-.038*T));vec3 c=mix(gz(y),il(y),N);
-float w=T*.11;vec2 L=normalize(vec2(.35*cos(w)+P.x,-1.+.25*sin(w*1.3)+P.y));float s=dot(G,L),k=mix(1.,.62,N);
-c+=k*.026*s;c+=k*vec3(.95,.97,1.)*.095*smoothstep(.15,1.9,s)*(1.-.35*u.y);c-=k*vec3(.052,.046,.020)*smoothstep(.2,1.9,-s);
-gl_FragColor=vec4(c,1.);}`));
-  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){gl=null;hutsa=true;return}gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);for(const k of['T','N','P'])U[k]=gl.getUniformLocation(p,k);gl.viewport(0,0,W,H);
-  /* paper-alea: ia ikusezina, kolore-mailak leuntzeko adina */
-  const alea=document.createElement('canvas');alea.width=alea.height=220;const x=alea.getContext('2d'),d=x.createImageData(220,220);for(let i=0;i<d.data.length;i+=4){const g=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.28318*Math.random());d.data[i]=d.data[i+1]=d.data[i+2]=g>0?255:0;d.data[i+3]=Math.min(14,Math.abs(g)*3.1)}x.putImageData(d,0,0);document.documentElement.style.setProperty('--alea',`url(${alea.toDataURL()})`)};
- const marraztu=()=>{if(hutsa)return;if(!gl)has();if(!gl)return;const T=(performance.now()/1000+40)%5400;px+=(tx-px)*.045;py+=(ty-py)*.045;
-  $$('canvas.arg').forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)return;gl.uniform1f(U.T,T);gl.uniform1f(U.N,c.n??+c.parentElement.dataset.n);gl.uniform2f(U.P,px,py);gl.drawArrays(gl.TRIANGLES,0,3);(c.x||=c.getContext('2d',{alpha:false})).drawImage(cv,0,0)})};
- const buelta=n=>{if(!$('canvas.arg')||hutsa){bizi=false;return}if(!document.hidden&&n-ber>(view==='fokua'&&!$('#sar')?46:28)){ber=n;marraztu()}requestAnimationFrame(buelta)};
- const hatza=e=>{const t=e.touches?.[0]||e;tx=(t.clientX/innerWidth-.5)*-.5;ty=(t.clientY/innerHeight-.5)*-.42+scrollY*.0011};
- addEventListener('pointermove',hatza,{passive:true});addEventListener('touchmove',hatza,{passive:true});addEventListener('scroll',()=>{ty=scrollY*.0011},{passive:true});
- return()=>{if(hutsa)return;marraztu();if(!bizi&&!geldi.matches&&$('canvas.arg')){bizi=true;requestAnimationFrame(buelta)}}})();
 const autoI=()=>`<i class="aut" title="${L('Automatikoa','Automático')}">${ic('auto')}<span class="vh">${L('Automatikoa','Automático')}</span></i>`,PECI='<i class="pec">PEC</i>',peI=k=>{const t=S.tasks[k];return t?.pec&&!t.hit&&isU()?' '+PECI:''};
 const lab=s=>s?`<span class="lab" style="${tn(s)}" aria-hidden="true">${esc(sg(s))}</span>`:'';
 const tk=(a,on,l,s)=>`<input type="checkbox" class="tk" ${a} ${on?'checked':''} aria-label="${esc(l)}" ${s?`style="--c:${kol(s)}"`:''}>`;
@@ -980,7 +953,7 @@ function miniH(){const ref=isCal()?date:today(),k=view+ref;if(miV!==k){miV=k;miM
  return`<div class="mini"><div class="row"><b>${HI()[mi(f)]} <span>${f.slice(0,4)}</span></b><button data-mim="-1" aria-label="${L('Aurreko hilabetea','Mes anterior')}">${ic('ez')}</button><button data-mim="1" aria-label="${L('Hurrengo hilabetea','Mes siguiente')}">${ic('es')}</button></div><div class="mig">${EH().map(x=>`<span>${x}</span>`).join('')}${h}</div></div>`}
 function navMac(h){const it=(k,g,i,t,x)=>`<button class="ni" data-go="${g}" ${h(k)} title="${t} (${x})">${ic(i)}${t}</button>`;
  return`<div class="alb"><div class="mk"><svg viewBox="0 0 490 1000" aria-hidden="true"><defs><linearGradient id="mkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8bcd"/><stop offset=".62" stop-color="#6c5aa6"/><stop offset="1" stop-color="#b583ac"/></linearGradient></defs><path d="M0 1000V986H66L226 0H262L429 986H490V1000H191V986H257L169 398H177L83 986H138V1000ZM103 795V780H250V795Z" fill="url(#mkg)" stroke="url(#mkg)" stroke-width="10"/></svg><button class="bil" data-open="search" aria-label="${L('Bilatu','Buscar')}">${ic('bil')}<span>${L('Bilatu','Buscar')}</span><kbd>⌘K</kbd></button></div>
- <button class="gau_" data-go="gaur" ${h('gaur')} title="${L('Gaur','Hoy')} (G)">${ic('gaur')}<span><strong>${L('Gaur','Hoy')}</strong><small>${egL(today())}</small></span></button><button class="add" data-add title="${L('Gehitu','Añadir')} (N)">${ic('gehi')}${L('Gehitu','Añadir')}</button>${it('egut',calV,'egut',L('Egutegia','Calendario'),TEK[calV])}${it('plana','plana','plan',L('Plana','Plan'),'P').replace('</button>',planPt()+'</button>')}${ikasle()?it('irakasgaiak','irakasgaiak','irak',L('Irakasgaiak','Asignaturas'),'I'):''}${badaPro()?it('proiektuak','proiektuak','proi',L('Proiektuak','Proyectos'),'R'):''}${it('fokua','fokua','fok',L('Fokua','Foco'),'F')}
+ <button class="gau_" data-go="gaur" ${h('gaur')} title="${L('Gaur','Hoy')} (G)">${horma()}${ic('gaur')}<span><strong>${L('Gaur','Hoy')}</strong><small>${egL(today())}</small></span></button><button class="add" data-add title="${L('Gehitu','Añadir')} (N)">${ic('gehi')}${L('Gehitu','Añadir')}</button>${it('egut',calV,'egut',L('Egutegia','Calendario'),TEK[calV])}${it('plana','plana','plan',L('Plana','Plan'),'P').replace('</button>',planPt()+'</button>')}${ikasle()?it('irakasgaiak','irakasgaiak','irak',L('Irakasgaiak','Asignaturas'),'I'):''}${badaPro()?it('proiektuak','proiektuak','proi',L('Proiektuak','Proyectos'),'R'):''}${it('fokua','fokua','fok',L('Fokua','Foco'),'F')}
  <div class="irz">${den().filter(s=>!muga(s)||muga(s)>=today()).slice(0,7).map(s=>`<button class="ni" data-sub="${esc(s.id)}" ${(view==='irakasgaia'||view==='proiektua')&&irkI===s.id?'aria-current="page"':''}><i class="${isP(s)?'pr':''}" style="--c:${kol(s)}"></i><span title="${esc(iz(s))}">${esc(mz(s))}</span>${muga(s)?`<em>${egunak(diff(today(),muga(s)))}</em>`:''}</button>`).join('')}</div><span class="bul"></span>${miniH()}<button class="ni" data-go="ezarpenak" ${h('ezarpenak')}>${ic('eza')}${L('Ezarpenak','Ajustes')}</button></div>`}
 function nav(){const h=k=>view===k||(k==='egut'&&isCal())||(k==='irakasgaiak'&&view==='irakasgaia')||(k==='proiektuak'&&/^(proiektua|proiprop)$/.test(view))||(k==='ezarpenak'&&/^(ordutegia|denbora)$/.test(view))||(k==='plana'&&/^(planprop|gaiprop)$/.test(view))?'aria-current="page"':'';
  if(desk())$('#nav').innerHTML=navMac(h);else $('#nav').innerHTML=navIkus(h);
@@ -990,7 +963,7 @@ function macRender(m,SC,anim){m.querySelectorAll('[data-sc]').forEach(x=>{if(x.d
  if(view==='ezarpenak'||view==='denbora')m.querySelectorAll('.eza section').forEach(s=>{const l=document.createElement('div'),r=document.createElement('div');[...s.children].forEach(c=>(c.matches('h2,p.m,.row')?l:r).append(c));s.append(l,r)})}
 function render(anim){document.documentElement.lang=eu()?'eu':'es';const m=$('#main'),a=document.activeElement,fk='button,input,select',ix=a&&m.contains(a)&&!anim?[...m.querySelectorAll(fk)].indexOf(a):-1,nt=$('#nt')?.value;
  if(view!=='fokua'){const h=R[view]();document.body.dataset.v=view;azken=view;const SC={};if(!anim)m.querySelectorAll('[data-sc]').forEach(x=>SC[x.dataset.sc]=x.scrollTop);m.innerHTML=h;if(desk())macRender(m,SC,anim);if(nt&&$('#nt'))$('#nt').value=nt;m.classList.remove('sar');if(anim){void m.offsetWidth;m.classList.add('sar')}if(ix>=0)m.querySelectorAll(fk)[ix]?.focus({preventScroll:true})}
- nav();fokua();argia();$('meta[name=theme-color]').content=view==='fokua'?'#8a90c6':'#fcfbfc'}
+ nav();fokua();argia();$('meta[name=theme-color]').content=view==='fokua'?'#2b3468':'#fcfbfc'}
 const hash=()=>'#'+view+(view==='irakasgaia'||view==='proiektua'?'/'+irkI:view==='ordutegia'?'/'+ordI:isCal()&&date!==today()?'/'+date:'');
 function go(v,x,o={}){if(isCal()&&v===view&&(!x||x===date)&&!o.pop&&CAL.includes(v))return;const sv=view;if(x&&CAL.includes(v))date=x;if(v==='irakasgaia'||v==='proiektua')irkI=x||irkI;if(v==='ordutegia')ordI=x||ordI||'0';if(v==='lauhilekoa'&&sv!==v)termI=-1;if(v==='irakasgaia'&&sv!==v)showDone=false;
  view=v;if(isCal()){calV=v;try{localStorage.setItem('egunargi-egutegia',v)}catch{}}if(!o.pop&&location.hash!==hash())history.pushState(null,'',hash());render(true);if(v!=='fokua'&&sv!=='fokua')scrollTo(0,0);if(o.f!==false)(v==='fokua'?$('#foku h1'):$('#main h1'))?.focus({preventScroll:true})}
@@ -1139,6 +1112,87 @@ addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()===
  const am=e=>{if(s===null)return;const d=e.clientY-s;s=null;if(d>90){const a=Q.animate([{transform:Q.style.transform},{transform:'translateY(100%)'}],{duration:200,easing:'ease-in'});a.onfinish=()=>{Q.style.transform='';close()}}else{if(d>2)Q.animate([{transform:Q.style.transform},{transform:'none'}],{duration:220,easing:'ease-out'});Q.style.transform=''}};Q.addEventListener('pointerup',am);Q.addEventListener('pointercancel',am)}
 let rw=innerWidth;let rd=desk(),rt;addEventListener('resize',()=>{const k=desk();if(k!==rd||(rw!==innerWidth&&view==='lauhilekoa')){if(!$('#dlg').open)render()}else if(k&&(view==='gaur'||isCal())){clearTimeout(rt);rt=setTimeout(()=>{if(!$('#dlg').open)render()},120)}rd=k;rw=innerWidth;argia()});
 
+
+/* ================= argia: Zirrikitua, Zabala gama =================
+   Argi-zirrikitu bat, eguzki-erloju baten itzala bezala biratzen dena: angelua eta koloreak benetako egunsenti eta
+   ilunabarraren arabera aldatzen dira, etenik gabe. Horren gainean, mugimendu geldoa: ertza zeta bezala uhintzen da
+   eta argia ertzean zehar dabil. WebGL motor bakarra, gainazal guztietarako. */
+const ZAB={egunsentia:'cfd6ea a5abd9 6f6aa6 9d6f9f dd9aa8 f2b99a f8d9ae',goiza:'bfd5f3 85a6e0 5475bd 7673b8 ad96cf deb3c8 f3d0c2',eguerdia:'c6dcf5 8bb1e6 4d77c4 7389d4 a5a5e0 ccbbe2 e8d3e0',
+ arratsaldea:'c3c8ec 8a95d6 5a579f 8f5596 d3809a f0a486 f8c78e',ilunabarra:'8f93cf 6161ab 423a76 793f76 b95a7d de8475 f0ad80',gaua:'5a6aa6 343f7a 1d2149 33295c 55407b 7c5588 a97795'};
+const AR=(()=>{const cb=Math.cbrt,lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,gam=l=>{l=Math.min(1,Math.max(0,l));return l<=.0031308?l*12.92:1.055*l**(1/2.4)-.055};
+ const lab=h=>{const[r,g,b]=[0,2,4].map(i=>lin(parseInt(h.substr(i,2),16)/255)),l=cb(.4122214708*r+.5363325363*g+.0514459929*b),m=cb(.2119034982*r+.6806995451*g+.1073969566*b),s=cb(.0883024619*r+.2817188376*g+.6299787005*b);
+  return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+ const hex=([L,A,B])=>{const l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,s=(L-.0894841775*A-1.291485548*B)**3;return'#'+[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(v=>Math.round(gam(v)*255).toString(16).padStart(2,'0')).join('')};
+ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),LP=Object.fromEntries(Object.entries(ZAB).map(([k,v])=>[k,v.split(' ').map(lab)]));
+ /* eguzkia: egun-argiaren ordua (tokiko erlojuan). Euskal Herriko latitudea; ordu-eremu urrunetan, eremuaren erdiko meridianoa */
+ const eguzki=d=>{const n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,1))/864e5),g=2*Math.PI*(n+.5)/365,dk=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g),
+   eq=(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g))*229.18/60,tz=-d.getTimezoneOffset()/60,ur=-new Date(d.getFullYear(),0,1).getTimezoneOffset()/60,lon=ur===1?-2.5:ur*15,f=.748,
+   H=Math.acos(Math.max(-1,Math.min(1,(Math.sin(-.01454)-Math.sin(f)*Math.sin(dk))/(Math.cos(f)*Math.cos(dk)))))*12/Math.PI,eg=12+tz-lon/15-eq;return[eg-H,eg,eg+H]};
+ /* aingurak: [ordua, unea, ertzaren angelua]. Eguerditik arratsaldera argia beste aldera pasatzen da */
+ const ain=d=>{const[s,e,i]=eguzki(d),a=e-s,b=i-e;return[[i+1.9-24,'gaua',121],[Math.min(1.6,s-4.6),'gaua',121],[s-1.7,'gaua',59],[s+.15,'egunsentia',51],[s+.42*a,'goiza',37],[e+.12*b,'eguerdia',19],[e+.42*b,'~',11,169],[e+.70*b,'arratsaldea',151],[i+.05,'ilunabarra',135],[i+1.9,'gaua',121],[Math.min(1.6,s-4.6)+24,'gaua',121]]};
+ const egoera=(d=new Date())=>{const h=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600,A=ain(d);let i=0;while(i<A.length-2&&h>A[i+1][0])i++;let a=A[i],b=A[i+1];const t0=Math.min(1,Math.max(0,(h-a[0])/(b[0]-a[0]))),t=t0*t0*(3-2*t0);
+  const kp=x=>{if(x[1]!=='~')return LP[x[1]];const p=A[A.indexOf(x)-1],q=A[A.indexOf(x)+1];return LP[p[1]].map((c,j)=>{const[l,u,v]=mix(c,LP[q[1]][j],.5);return[l,u*1.2,v*1.2]})},x=kp(a),y=kp(b),ba=a[3]??a[2];return{p:x.map((c,j)=>mix(c,y[j],t)),b:ba+(b[2]-ba)*t}};
+ /* pchip ukitzaileak: kolore-arrapala leuna, jauzirik gabe */
+ const uki=(s,c)=>{const n=s.length,h=[],m=[0,1,2].map(()=>[]);for(let i=0;i<n-1;i++)h.push(s[i+1]-s[i]);return c.map((_,i)=>[0,1,2].map(k=>{const d=j=>(c[j+1][k]-c[j][k])/h[j],mu=(h0,h1,a,b)=>{let v=((2*h0+h1)*a-h0*b)/(h0+h1);if(Math.sign(v)!==Math.sign(a))v=0;else if(Math.sign(a)!==Math.sign(b)&&Math.abs(v)>3*Math.abs(a))v=3*a;return v};
+   if(!i)return mu(h[0],h[1],d(0),d(1));if(i===n-1)return mu(h[n-2],h[n-3],d(n-2),d(n-3));const a=d(i-1),b=d(i);if(a*b<=0)return 0;const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];return(w1+w2)/(w1/a+w2/b)}))};
+ const SI=[0,.05,.17,.36,.62,1.1],SD=[0,.16,.42,.9],SB=[0,.25,.7,1.2],S=[...SI,...SD,...SB],MX=.67;
+ const nora=(c,l,k)=>[l,c[1]*k,c[2]*k];
+ const koloreak=p=>{const[lu,fr,ho,ci,ro,ca,bo]=p,I=[bo,ca,ro,ci,ho,fr],D=[ho,ho,fr,lu],B=[ci,ho,fr,lu];return{C:new Float32Array([...I,...D,...B].flat()),D:new Float32Array([...uki(SI,I),...uki(SD,D),...uki(SB,B)].flat()),K:new Float32Array([...nora(fr,MX,1.3),...nora(mix(ro,ca,.28),MX,1.12)])}};
+ return{lab,hex,mix,LP,egoera,koloreak,S:new Float32Array(S),eguzki}})();
+/* gau: beti gaueko argia (Fokua) */
+const horma=gau=>`<div class="horma"${gau?' data-gau':''}><canvas class="arg"></canvas></div>`;
+const argia=(()=>{let gl=null,cv=null,U={},ber=0,bizi=false,hutsa=false,px=0,py=0,tx=0,ty=0,EG=null,EGt=0,K0=null,be=null,O=1,Tz=0;const M=640,geldi=matchMedia('(prefers-reduced-motion:reduce)'),FS=`precision highp float;varying vec2 u;uniform float T,O,Q;uniform vec2 B;uniform vec4 R,Z;uniform vec3 C[14],D[14],K[2];uniform float S[14];
+float q(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
+float E(float x){return exp(-x*x);}
+vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
+float g(vec2 p){vec2 i=floor(p),f=fract(p),s=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(dot(h2(i),f),dot(h2(i+vec2(1,0)),f-vec2(1,0)),s.x),mix(dot(h2(i+vec2(0,1)),f-vec2(0,1)),dot(h2(i+vec2(1,1)),f-vec2(1,1)),s.x),s.y);}
+#define RA(N,A,Z_) vec3 N(float x){vec3 r=C[A];for(int i=A;i<Z_;i++){float h=S[i+1]-S[i],t=(x-S[i])/h;if(t>0.){t=min(t,1.);float a=t*t,b=a*t;r=(2.*b-3.*a+1.)*C[i]+(b-2.*a+t)*h*D[i]+(3.*a-2.*b)*C[i+1]+(b-a)*h*D[i+1];}}return r;}
+RA(ri,0,5)
+RA(rd,6,9)
+RA(rb,10,13)
+float xs(float y){return .93-.60*q(.05,1.95,y)+(.16+.040*sin(.21*T))*sin(2.2*y+.5+.36*sin(.163*T))+.034*sin(3.1*y-.47*T)+.040*sin(.139*T+1.);}
+vec3 F(float v,float w){float x=v*.90631-w*.42262+.55,y=v*.42262+w*.90631+1.05,a=xs(y),d=(xs(y+.02)-a)*50.,s=(x-a)/sqrt(1.+d*d);
+ s+=.085*g(vec2(x*1.15+.031*T,y*.85-.052*T))*q(.02,.34,abs(s));
+ return vec3(s,.010+.11*q(.7,2.1,y)+.10*q(.5,-.1,y),.45+.55*E((y-1.05-.36*sin(.187*T))/.75));}
+void main(){vec2 p=R.xy+u*R.zw-vec2(.52,1.05);float v=dot(p,B),w=dot(p,vec2(-B.y,B.x));vec3 a=F(v,w);if(Q<.999)a=mix(F(v,-w),a,Q);
+ float s=a.x,f=a.y,i=q(-f,f,s),l=max(-s,0.),r=1.+.15*sin(.241*T+.6);vec3 c=mix(ri(min(l/r,1.1)),rd(min(max(s,0.),.9)),i);
+ if(s<f)c=mix(rb(min(l,1.2)),c,max(a.z*O,i));
+ /* argi-olatu bat zirrikituan zehar, noizean behin */
+ float o_=fract(T*.071)*4.2-2.1;c.x+=.050*O*E((w-o_)/.34)*E(l/.19)*(1.-i);
+ /* testuaren azpian argia pixka bat jaisten da, tonua galdu gabe */
+ float z=q(1.02,.42,u.x),y=u.y,m=Z.x*max(q(.30,.03,y),max(q(.50,.66,y)*z,q(.70,.88,y)))+Z.y*max(.52,max(q(.52,.10,y),max(q(.26,.60,y)*z,q(.42,.64,y))))+Z.z*max(max(.25,q(.62,.18,u.x)),max(q(.55,.08,y),q(.60,.90,y)))+Z.w;
+ m=min(m,1.);float h=min(1.2,Z.x*max(q(.17,.01,y),q(.80,.93,y))+Z.y*max(q(.24,.03,y),q(.62,.88,y))+Z.z*max(q(.24,.04,y),q(.74,.93,y))*.8+Z.w*.62),k=.625-.055*h,L=c.x,n=L>k?k+.07*(1.-exp((k-L)/.085)):L,e=q(k-.02,.79,L)*m;vec3 t=mix(K[0],K[1],q(-.022,.055,c.y+.4*c.z));c.yz+=(t.yz-c.yz)*.8*e;c.x=mix(L,n,m);
+ vec3 o=vec3(c.x+.3963377774*c.y+.2158037573*c.z,c.x-.1055613458*c.y-.0638541728*c.z,c.x-.0894841775*c.y-1.291485548*c.z);o=o*o*o;
+ o=clamp(vec3(dot(o,vec3(4.0767416621,-3.3077115913,.2309699292)),dot(o,vec3(-1.2684380046,2.6097574011,-.3413193965)),dot(o,vec3(-.0041960863,-.7034186147,1.707614701))),0.,1.);
+ gl_FragColor=vec4(mix(o*12.92,1.055*pow(max(o,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,o)),1.);}`;
+ const has=()=>{cv=document.createElement('canvas');cv.width=cv.height=M;try{gl=cv.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true})}catch{}if(!gl){hutsa=true;return}
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null});
+  const sh=(t,c)=>{const h=gl.createShader(t);gl.shaderSource(h,c);gl.compileShader(h);return h},p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){gl=null;hutsa=true;return}gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);for(const k of['T','O','Q','B','R','Z','C','D','K','S'])U[k]=gl.getUniformLocation(p,k);gl.uniform1fv(U.S,AR.S);
+  /* paper-alea: ia ikusezina, kolore-mailak leuntzeko adina */
+  if(!document.documentElement.style.getPropertyValue('--alea')){const alea=document.createElement('canvas');alea.width=alea.height=220;const x=alea.getContext('2d'),d=x.createImageData(220,220);for(let i=0;i<d.data.length;i+=4){const g=Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.28318*Math.random());d.data[i]=d.data[i+1]=d.data[i+2]=g>0?255:0;d.data[i+3]=Math.min(14,Math.abs(g)*3.1)}x.putImageData(d,0,0);document.documentElement.style.setProperty('--alea',`url(${alea.toDataURL()})`)}};
+ /* gainazal bakoitzaren leihoa (zirrikituaren zein zati ikusten den) eta testuaren eremuak */
+ const leku=c=>{const w=c.clientWidth,h=c.clientHeight,k=w+'x'+h;if(c.lk===k)return c.l;c.lk=k;const a=h/w,p=c.parentElement.parentElement,os=p.matches('#sar,#foku,.ate');
+  const[W,cy,z]=p.matches('.gau_')?[1,1.13,[0,0,0,1]]:os?a>1.15?[a>1.5?1:1.25,1.08,[1,0,0,p.matches('.ate')?.8:0]]:[1.7,.95,[0,0,1,0]]:w>560?[a<.42?1.25:1,.93,[0,0,1,0]]:a<.6?[1,1.02,[0,0,0,1]]:[1,.98,[0,1,0,0]],H=W*a,q=Math.min(1.1,M/Math.max(w,h));
+  c.width=Math.max(2,Math.round(w*q));c.height=Math.max(2,Math.round(h*q));c.x=null;return c.l={r:[.5-W/2,cy-H/2,W,H],z}};
+ const eguneratu=n=>{if(!EG||n-EGt>4000){EG=AR.egoera();EGt=n;K0=AR.koloreak(EG.p);const r=document.documentElement.style,x=AR.hex;r.setProperty('--z0',x(EG.p[1]));r.setProperty('--z1',x(EG.p[2]));r.setProperty('--z2',x(EG.p[3]));r.setProperty('--z3',x(EG.p[4]));r.setProperty('--ze',x(EG.p[1]))}
+  /* angelua leunki doa berrira; eguerdiko jauzian zirrikitua itxi eta beste aldean irekitzen da */
+  if(be===null||geldi.matches)be=EG.b;if(Math.abs(EG.b-be)>100){O-=.02;if(O<=0){O=0;be=EG.b}}else{be+=(EG.b-be)*.04;O=Math.min(1,O+.02)}};
+ const GAU={p:AR.LP.gaua,b:121};let KG=null;
+ const irudi=(c,n)=>{const l=leku(c);if(!l||!c.width)return;const gau=c.parentElement.hasAttribute('data-gau');let k=gau?KG||=AR.koloreak(GAU.p):K0,b=gau?GAU.b:be,r=l.r,z=l.z;
+  if(c.e!=null&&c.e<1){const t=c.e;b+=Math.max(-32,Math.min(32,90-b))*(1-t);k=AR.koloreak(EG.p.map((v,i)=>AR.mix(v,AR.LP.gaua[i],.62*(1-t))))}
+  if(c.b){const t=c.bt||0,o=c.b;r=r.map((v,i)=>v+(o.r[i]-v)*t);z=z.map((v,i)=>v+(o.z[i]-v)*t)}
+  b+=geldi.matches?0:3.4*Math.sin(Tz*.227)+1.3*Math.sin(Tz*.53+1.7);const g=(b+px*9)*Math.PI/180,Q=Math.min(1,Math.max(0,(106-b)/32));
+  gl.viewport(0,0,c.width,c.height);gl.uniform1f(U.T,Tz);gl.uniform1f(U.O,gau?1:O);gl.uniform1f(U.Q,Q*Q*(3-2*Q));gl.uniform2f(U.B,Math.cos(g),Math.sin(g));gl.uniform4f(U.R,r[0]-px*.05,r[1]+py*.10,r[2],r[3]);gl.uniform4f(U.Z,...z);gl.uniform3fv(U.C,k.C);gl.uniform3fv(U.D,k.D);gl.uniform3fv(U.K,k.K);
+  gl.drawArrays(gl.TRIANGLES,0,3);(c.x||=c.getContext('2d',{alpha:false})).drawImage(cv,0,M-c.height,c.width,c.height,0,0,c.width,c.height)};
+ const marraztu=()=>{if(hutsa)return;if(!gl)has();if(!gl)return;const n=performance.now();Tz=(n/1000*1.55+40)%36000;eguneratu(n);px+=(tx-px)*.045;py+=(ty-py)*.045;
+  $$('canvas.arg').forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)return;irudi(c,n)})};
+ const buelta=n=>{if(!$('canvas.arg')||hutsa){bizi=false;return}if(!document.hidden&&n-ber>(view==='fokua'&&!$('#sar')?46:28)){ber=n;marraztu()}requestAnimationFrame(buelta)};
+ const hatza=e=>{const t=e.touches?.[0]||e;tx=(t.clientX/innerWidth-.5)*-.5;ty=(t.clientY/innerHeight-.5)*-.42+scrollY*.0011};
+ addEventListener('pointermove',hatza,{passive:true});addEventListener('touchmove',hatza,{passive:true});addEventListener('scroll',()=>{ty=scrollY*.0011},{passive:true});
+ const f=()=>{if(hutsa){eguneratu(performance.now());return}marraztu();if(hutsa)eguneratu(performance.now());if(!bizi&&!geldi.matches&&$('canvas.arg')){bizi=true;requestAnimationFrame(buelta)}};f.leku=leku;f.goi=c=>{try{const d=c.x.getImageData(2,2,1,1).data;return'#'+[...d].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')}catch{return'#6161ab'}};return f})();
 
 
 /* ================= GAUR: eguneko pantaila, erdigunea ================= */
@@ -2339,10 +2393,10 @@ function hsItxi(){hsIrak();if(HS&&!HS.zahar)hsGorde();HS=null;$('#has')?.remove(
 const hsF=()=>$('#hsf'),hsIrak=()=>{const f=hsF(),p=HS&&HS.i>0&&HSP()[HS.i-1];if(f&&p?.r)p.r(new FormData(f))};
 function hsMarraztu(an){let o=$('#has');if(!o){o=document.createElement('div');o.id='has';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.append(o);$('#app').inert=true;document.body.classList.add('hasi_')}
  const P=HSP();HS.i=Math.min(HS.i,P.length);
- if(!HS.i){o.className='ate';o.setAttribute('aria-label','Atondu');o.innerHTML=`${horma(.1)}<div class="bel"></div><div class="at_"><p class="egn_"><span>Atondu</span><button type="button" data-ha="hizk">${eu()?'Castellano':'Euskara'}</button></p><div><h1 class="im" tabindex="-1">${L('Zure denbora, atonduta','Tu tiempo, en orden')}</h1><p>${L('Galdera batzuk, bi minutu, eta Atonduk badaki noiz zauden libre eta zer duzun egiteko.','Unas preguntas, dos minutos, y Atondu ya sabe cuándo estás libre y qué tienes que hacer.')}</p><button type="button" class="btn" data-ha="aur">${L('Hasi','Empezar')}</button><div class="at2"><label>${L('Kopia bat daukat','Tengo una copia')}<input type="file" id="imp" accept=".json,application/json" class="vh"></label><button type="button" data-ha="itxi">${L('Zuzenean sartu','Entrar sin más')}</button></div></div></div>`;argia();o.querySelector('h1').focus({preventScroll:true});return}
+ if(!HS.i){o.className='ate';o.setAttribute('aria-label','Atondu');o.innerHTML=`${horma()}<div class="bel"></div><div class="at_"><p class="egn_"><span>Atondu</span><button type="button" data-ha="hizk">${eu()?'Castellano':'Euskara'}</button></p><div><h1 class="im" tabindex="-1">${L('Zure denbora, atonduta','Tu tiempo, en orden')}</h1><p>${L('Galdera batzuk, bi minutu, eta Atonduk badaki noiz zauden libre eta zer duzun egiteko.','Unas preguntas, dos minutos, y Atondu ya sabe cuándo estás libre y qué tienes que hacer.')}</p><button type="button" class="btn" data-ha="aur">${L('Hasi','Empezar')}</button><div class="at2"><label>${L('Kopia bat daukat','Tengo una copia')}<input type="file" id="imp" accept=".json,application/json" class="vh"></label><button type="button" data-ha="itxi">${L('Zuzenean sartu','Entrar sin más')}</button></div></div></div>`;argia();o.querySelector('h1').focus({preventScroll:true});return}
  const p=P[HS.i-1],bu=`<div class="hsp" role="progressbar" aria-valuemin="1" aria-valuemax="${P.length}" aria-valuenow="${HS.i}" aria-label="${L(`${HS.i}. pausoa, ${P.length} guztira`,`Paso ${HS.i} de ${P.length}`)}">${P.map((_,i)=>`<i class="${i<HS.i?'on':''}"></i>`).join('')}</div>`;
  const h=`<header>${bu}<div class="hg_"><button type="button" class="ib" data-ha="atz" aria-label="${L('Atzera','Atrás')}">${ic('ez')}</button><button type="button" class="hix" data-ha="itxi">${HS.zahar?L('Itxi','Cerrar'):L('Utzi geroko','Dejarlo para luego')}</button></div><div class="hti"><h1 class="im" tabindex="-1">${esc(p.t)}</h1><p>${p.s}</p></div></header>`;
- if(o.className!=='pau'||!o.querySelector('.hsb')){o.className='pau';o.innerHTML=`<div class="hsh">${horma(.1)}<div class="bel"></div><div id="hsg"></div></div><div class="hsb"><form id="hsf" novalidate></form><div class="hso"></div></div>`}
+ if(o.className!=='pau'||!o.querySelector('.hsb')){o.className='pau';o.innerHTML=`<div class="hsh">${horma()}<div class="bel"></div><div id="hsg"></div></div><div class="hsb"><form id="hsf" novalidate></form><div class="hso"></div></div>`}
  o.setAttribute('aria-label',L('Hasierako galderak','Preguntas iniciales'));$('#hsg').innerHTML=h;const f=hsF();f.innerHTML=p.h();
  o.querySelector('.hso').innerHTML=`${p.az||!p.e||p.k==='nor'||p.k==='nola'||p.k==='sl'?'':`<button type="button" class="link" data-ha="salto">${L('Geroago','Más tarde')}</button>`}<button type="submit" form="hsf" class="btn">${p.az?HS.zahar?L('Gorde aldaketak','Guardar cambios'):L('Hasi Atondu erabiltzen','Empezar a usar Atondu'):L('Jarraitu','Continuar')}</button>`;
  hsMap();if(an){f.classList.remove('sr_');void f.offsetWidth;f.classList.add('sr_');o.querySelector('.hsb').scrollTop=0;o.scrollTop=0;o.querySelector('h1').focus({preventScroll:true})}argia()}
@@ -2403,7 +2457,7 @@ function ics(){const Z=s=>s.replace(/-/g,''),st=new Date().toISOString().replace
 
 /* ================= sarrera ================= */
 const mugi=matchMedia('(prefers-reduced-motion:reduce)');
-const agurra=()=>{const h=new Date().getHours();return h>=6&&h<14?[L('Egun on','Buenos días'),0]:h>=14&&h<20?[L('Arratsalde on','Buenas tardes'),.18]:[L('Gabon','Buenas noches'),.92]};
+const agurra=()=>{const h=new Date().getHours();return[h>=6&&h<14?L('Egun on','Buenos días'):h>=14&&h<20?L('Arratsalde on','Buenas tardes'):L('Gabon','Buenas noches')]};
 /* agurra bi lerrotan, letraz letra (letren arteko tartea neurtuta). Izen luzeekin, letra txikitu egiten da */
 function lerroak(ag,n,W){const x=document.createElement('canvas').getContext('2d');x.font='400 100px Imbue';const l=n?[ag+',',n]:[ag],z=desk()?104:Math.min(82,innerWidth*.205),m=t=>x.measureText(t).width;let k=0;
  return[l.map(t=>[...t].map((c,i,a)=>`<i style="--j:${k++};margin-left:${i?((m(a[i-1]+c)-m(a[i-1])-m(c))/100).toFixed(3):0}em">${c===' '?'&nbsp;':esc(c)}</i>`).join('')),Math.min(z,W/Math.max(...l.map(m))*98)]}
@@ -2425,23 +2479,22 @@ function leihoa(s,az,amai){const c=s.querySelector('.orri'),h=s.querySelector('.
   if(ag<1){x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1-ag;x.fillRect(0,0,c.width,c.height)}
   /* zeta letraren neurrira bildu, eta harekin zabaldu */
   const p=12*z+2,l=Math.max(0,X-ax*z-p),r=Math.min(W,X+(AW-ax)*z+p),o=Math.max(0,Y-ay*z-p),b=Math.min(H,Y+(1000-ay)*z+p);h.style.transform=`translate(${l}px,${o}px) scale(${(r-l)/W},${(b-o)/H})`;requestAnimationFrame(irudi)};irudi();return bukatu}
-function sarrera(){const d=today(),[ag,n0]=agurra(),n=izena(),w=aste(d);let lehen=true;try{lehen=localStorage.getItem('egunargi-sarrera')!==d;localStorage.setItem('egunargi-sarrera',d)}catch{}
+function sarrera(){const d=today(),[ag]=agurra(),n=izena(),w=aste(d);let lehen=true;try{lehen=localStorage.getItem('egunargi-sarrera')!==d;localStorage.setItem('egunargi-sarrera',d)}catch{}
  $('#sar')?.remove();const s=document.createElement('div');s.id='sar';s.className=lehen?'':'az';
- s.innerHTML=`${horma(1)}<div class="bel"></div><canvas class="orri" aria-hidden="true"></canvas><div class="goi"><span>${egL(d)}</span><span>${w?L(w+'. astea','Semana '+w)+(trinkoD(d)?L(', trinkoa',', intensiva'):''):''}</span></div><div class="beh_"><h1 class="agur im" aria-label="${esc(ag+(n?', '+n:''))}"></h1>${egunLerro(d)}<div class="oin"><p><b>${dL(d)}</b>${esc(eguneko())}</p>${lehen?`<button class="btn">${L('Sartu','Entrar')}</button>`:''}</div></div>`;
+ s.innerHTML=`${horma()}<div class="bel"></div><canvas class="orri" aria-hidden="true"></canvas><div class="goi"><span>${egL(d)}</span><span>${w?L(w+'. astea','Semana '+w)+(trinkoD(d)?L(', trinkoa',', intensiva'):''):''}</span></div><div class="beh_"><h1 class="agur im" aria-label="${esc(ag+(n?', '+n:''))}"></h1>${egunLerro(d)}<div class="oin"><p><b>${dL(d)}</b>${esc(eguneko())}</p>${lehen?`<button class="btn">${L('Sartu','Entrar')}</button>`:''}</div></div>`;
  document.body.append(s);const H1=s.querySelector('.agur'),neur=()=>{const[l,z]=lerroak(ag,n,H1.parentElement.clientWidth);H1.style.fontSize=z.toFixed(1)+'px';H1.innerHTML=l.map(t=>`<span class="le" aria-hidden="true">${t}</span>`).join('')};
  neur();if(!document.fonts.check('400 100px Imbue'))document.fonts.load('400 100px Imbue').then(()=>s.isConnected&&neur());
  const kol_=x=>$('meta[name=theme-color]').content=x;let zab=!mugi.matches;kol_('#fcfbfc');
  /* gauetik eguneko argira */
- const cn=s.querySelector('.arg'),t0=performance.now(),D_=mugi.matches?1:lehen?3600:2000;let hel_=n0,has_=.42,tA=t0,dA=D_;cn.n=mugi.matches?n0:has_;const arg=x=>{if(!s.isConnected)return;const q=Math.min(1,Math.max(0,(performance.now()-tA)/dA)),e=q*q*(3-2*q);cn.n=has_+(hel_-has_)*e;if(q<1)requestAnimationFrame(arg)};requestAnimationFrame(arg);argia();
- if(zab)leihoa(s,!lehen,()=>{zab=false;if(!joan)kol_(n0>.5?'#626ba5':'#93a5df')});else{s.querySelector('.orri').remove();kol_('#626ba5')}
+ const cn=s.querySelector('.arg'),t0=performance.now(),D_=mugi.matches?1:lehen?3600:2000;cn.e=mugi.matches?1:0;const arg=()=>{if(!s.isConnected)return;const q=Math.min(1,(performance.now()-t0)/D_);cn.e=1-(1-q)**3;if(q<1)requestAnimationFrame(arg)};requestAnimationFrame(arg);argia();
+ if(zab)leihoa(s,!lehen,()=>{zab=false;if(!joan)kol_(argia.goi(cn))});else{s.querySelector('.orri').remove();kol_(argia.goi(cn))}
  $('#app').inert=true;s.tabIndex=-1;s.focus({preventScroll:true});
- let joan=false;const irten=()=>{if(joan)return;joan=true;clearTimeout(au);$('#app').inert=view==='fokua';kol_(view==='fokua'?'#626ba5':'#fcfbfc');const c=$('#txa'),ez=()=>{s.remove();argia()};s.style.pointerEvents='none';
+ let joan=false;const irten=()=>{if(joan)return;joan=true;clearTimeout(au);$('#app').inert=view==='fokua';kol_(view==='fokua'?'#2b3468':'#fcfbfc');const c=$('#txa'),ez=()=>{s.remove();argia()};s.style.pointerEvents='none';
   if(view!=='gaur'||!c||mugi.matches||zab||scrollY>40){if(zab)s.querySelectorAll('.goi,.beh_').forEach(x=>x.hidden=true);const a=s.animate([{opacity:1},{opacity:0}],{duration:mugi.matches?1:420,easing:'ease',fill:'forwards'});a.onfinish=ez;return}
-  has_=cn.n;hel_=+c.querySelector('.horma').dataset.n;tA=performance.now();dA=620;requestAnimationFrame(arg);
   /* argia gaurko txartelean biltzen da: eguna eta lerroa beren tokira doaz, agurra joan eta data agertzen da */
   const W=innerWidth,H=innerHeight,r=c.getBoundingClientRect(),ez_='cubic-bezier(.7,0,.12,1)',o={duration:980,easing:ez_,fill:'forwards'},nora=(a,b)=>{const p=a.getBoundingClientRect(),q=b.getBoundingClientRect();return[q.left-p.left,q.top-p.top,q.width/p.width]};
   s.animate([{clipPath:'inset(0 0 0 0 round 0px)'},{clipPath:`inset(${r.top}px ${W-r.right}px ${H-r.bottom}px ${r.left}px round 24px)`}],o);
-  s.style.background='none';s.querySelector('.horma').animate([{transform:'none'},{transform:`translate(${r.left-2}px,${r.top-2}px) scale(${(r.width+4)/W},${(r.height+4)/H*1.03})`}],o);
+  s.style.background='none';cn.b=argia.leku(c.querySelector('.arg'));const an=s.querySelector('.horma').animate([{transform:'none'},{transform:`translate(${r.left-2}px,${r.top-2}px) scale(${(r.width+4)/W},${(r.height+4)/H*1.03})`}],o),bil=()=>{if(!s.isConnected)return;cn.bt=an.effect.getComputedTiming().progress??1;requestAnimationFrame(bil)};bil();
   const eg=s.querySelector('.goi span'),[ex,ey]=nora(eg,c.querySelector('.egn_ span'));eg.animate([{transform:'none'},{transform:`translate(${ex}px,${ey}px)`}],o);
   const ma=s.querySelector('.ma'),[mx,my,mk]=nora(ma,c.querySelector('.egz'));ma.style.animation='none';ma.animate([{transform:'none',opacity:1},{transform:`translate(${mx}px,${my}px) scaleX(${mk})`,opacity:.76}],o);
   H1.querySelectorAll('i').forEach((x,i)=>x.animate([{transform:'none',opacity:1},{transform:'translateY(-60%)',opacity:0}],{duration:300,delay:i*7,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}));
