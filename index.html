@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fcfbfc">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icono-180.png?v=24"><link rel="icon" href="icono-192.png?v=24">
+<link rel="apple-touch-icon" href="icono-180.png?v=25"><link rel="icon" href="icono-192.png?v=25">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atondu">
 <link rel="preload" href="imbue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -631,6 +631,13 @@ dialog .auk .txipak{margin-top:12px}dialog .txipak button svg.i{width:17px;heigh
 @media(min-width:900px) and (min-height:560px) and (max-width:1179px){.mzz .gz{display:none}}
 /* ===== v24: goiko barra eta argia, bat ===== */
 @media(max-width:899px){#sar>.horma,#foku>.horma,#has .horma{isolation:isolate}#has .hsb{background:var(--paper);box-shadow:0 -28px 0 var(--paper)}#has .hsh{position:relative;z-index:1}#sar>.horma::before,#foku>.horma::before,#has .horma::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:min(25svh,210px);background:var(--goi,transparent);-webkit-mask:linear-gradient(#000,#000000d9 18%,#00000085 45%,#0000002e 74%,#0000);mask:linear-gradient(#000,#000000d9 18%,#00000085 45%,#0000002e 74%,#0000);transition:opacity .35s ease;pointer-events:none}#sar.bil>.horma::before{opacity:0}#has .hsh .horma::before{height:70%}}
+/* ===== v25: goiko barra pantaila guztietan. Barrak kolore laua du beti; edukia eta iluntzea hartan urtzen dira, ebaki gabe ===== */
+@media(max-width:899px){
+body::before{content:"";position:fixed;z-index:6;inset:0 0 auto;height:34px;background:var(--paper);-webkit-mask:linear-gradient(#000 8%,#000000c4 34%,#0000004a 68%,#0000);mask:linear-gradient(#000 8%,#000000c4 34%,#0000004a 68%,#0000);pointer-events:none;opacity:0;transition:opacity .18s linear}
+.mug body::before{opacity:1}
+dialog::backdrop{background:linear-gradient(#2a283500,#2a283506 28px,#2a28351c 80px,#2a283538 140px,#2a28354d 200px)}
+#tut{-webkit-mask:linear-gradient(#0000,#00000026 26px,#0000008a 70px,#000000db 110px,#000 150px);mask:linear-gradient(#0000,#00000026 26px,#0000008a 70px,#000000db 110px,#000 150px)}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -685,7 +692,7 @@ const PEC1=()=>isU()?'PEC':'Entrega',PECp=()=>isU()?L('PEC entregak','Entregas d
 const TERMO=[{name:'1. lauhilekoa 2026/27',start:'2026-09-07',end:'2027-01-29',x:[]},{name:'2. lauhilekoa 2026/27',start:'2027-02-01',end:'2027-06-30',x:[]}];
 const TERMS=[{name:'1. lauhilekoa 2026/27',start:'2026-10-01',end:'2027-02-12',x:['2027-01-25','2027-01-29','2027-02-08','2027-02-12']},{name:'2. lauhilekoa 2026/27',start:'2027-02-16',end:'2027-06-11',x:['2027-05-24','2027-05-28','2027-06-07','2027-06-11']}];
 /* aurreikuspena (AU, AUP) eta oraingo plana (OIN): proposamenak kalkulatzeko, ezer gorde gabe */
-const VN='24';let AU=null,AUP=null,OIN=null;const lehen=s=>AUP?.[s.id]||+s.prio||2;
+const VN='25';let AU=null,AUP=null,OIN=null;const lehen=s=>AUP?.[s.id]||+s.prio||2;
 const cfg=()=>({...DEF,...S.config.main,...(AU||{}),slots:{...DEF.slots,...S.config.main?.slots}}),terms=()=>S.config.terms?.list||(isU()?TERMS:TERMO);
 const tN=t=>{const m=String(t.name).match(/^(\d)\s*(?:\.er|\.º|\.)\s*(?:cuatrimestre|lauhilekoa)\s*(.*)$/i);return m?L(`${m[1]}. lauhilekoa ${m[2]}`,`${m[1]===`1`?'1.er':m[1]+'.º'} cuatrimestre ${m[2]}`):t.name};
 const PAL=['#94588f','#5571c0','#cc6156','#b0743a','#4a8290','#474b8e','#bd5f86','#656a80'];
@@ -2729,6 +2736,9 @@ if(location.hash&&location.hash!=='#gaur'){history.scrollRestoration='manual';bi
 document.documentElement.classList.add('prest');
 if(hasBehar())hsIreki();else if(S.config.main?.sarrera!==false&&view!=='fokua')sarrera();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* telefonoan: orria mugituta dagoenean, edukia goiko barran urtu */
+{const m=()=>document.documentElement.classList.toggle('mug',scrollY>2);addEventListener('scroll',m,{passive:true});m()}
 </script>
 </body>
 </html>
