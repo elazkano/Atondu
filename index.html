@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fcfbfc">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icono-180.png?v=23"><link rel="icon" href="icono-192.png?v=23">
+<link rel="apple-touch-icon" href="icono-180.png?v=24"><link rel="icon" href="icono-192.png?v=24">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atondu">
 <link rel="preload" href="imbue.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -629,6 +629,8 @@ dialog .auk .txipak{margin-top:12px}dialog .txipak button svg.i{width:17px;heigh
 @media(max-width:374px){.mzj .jkr{grid-template-columns:minmax(0,1fr) repeat(var(--jn),37px)}}
 .lert .gz{font-weight:inherit}
 @media(min-width:900px) and (min-height:560px) and (max-width:1179px){.mzz .gz{display:none}}
+/* ===== v24: goiko barra eta argia, bat ===== */
+@media(max-width:899px){#sar>.horma,#foku>.horma,#has .horma{isolation:isolate}#has .hsb{background:var(--paper);box-shadow:0 -28px 0 var(--paper)}#has .hsh{position:relative;z-index:1}#sar>.horma::before,#foku>.horma::before,#has .horma::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:min(25svh,210px);background:var(--goi,transparent);-webkit-mask:linear-gradient(#000,#000000d9 18%,#00000085 45%,#0000002e 74%,#0000);mask:linear-gradient(#000,#000000d9 18%,#00000085 45%,#0000002e 74%,#0000);transition:opacity .35s ease;pointer-events:none}#sar.bil>.horma::before{opacity:0}#has .hsh .horma::before{height:70%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -683,7 +685,7 @@ const PEC1=()=>isU()?'PEC':'Entrega',PECp=()=>isU()?L('PEC entregak','Entregas d
 const TERMO=[{name:'1. lauhilekoa 2026/27',start:'2026-09-07',end:'2027-01-29',x:[]},{name:'2. lauhilekoa 2026/27',start:'2027-02-01',end:'2027-06-30',x:[]}];
 const TERMS=[{name:'1. lauhilekoa 2026/27',start:'2026-10-01',end:'2027-02-12',x:['2027-01-25','2027-01-29','2027-02-08','2027-02-12']},{name:'2. lauhilekoa 2026/27',start:'2027-02-16',end:'2027-06-11',x:['2027-05-24','2027-05-28','2027-06-07','2027-06-11']}];
 /* aurreikuspena (AU, AUP) eta oraingo plana (OIN): proposamenak kalkulatzeko, ezer gorde gabe */
-const VN='23';let AU=null,AUP=null,OIN=null;const lehen=s=>AUP?.[s.id]||+s.prio||2;
+const VN='24';let AU=null,AUP=null,OIN=null;const lehen=s=>AUP?.[s.id]||+s.prio||2;
 const cfg=()=>({...DEF,...S.config.main,...(AU||{}),slots:{...DEF.slots,...S.config.main?.slots}}),terms=()=>S.config.terms?.list||(isU()?TERMS:TERMO);
 const tN=t=>{const m=String(t.name).match(/^(\d)\s*(?:\.er|\.º|\.)\s*(?:cuatrimestre|lauhilekoa)\s*(.*)$/i);return m?L(`${m[1]}. lauhilekoa ${m[2]}`,`${m[1]===`1`?'1.er':m[1]+'.º'} cuatrimestre ${m[2]}`):t.name};
 const PAL=['#94588f','#5571c0','#cc6156','#b0743a','#4a8290','#474b8e','#bd5f86','#656a80'];
@@ -1011,7 +1013,7 @@ function macRender(m,SC,anim){m.querySelectorAll('[data-sc]').forEach(x=>{if(x.d
  if(view==='ezarpenak'||view==='denbora')m.querySelectorAll('.eza section').forEach(s=>{const l=document.createElement('div'),r=document.createElement('div');[...s.children].forEach(c=>(c.matches('h2,p.m,.row')?l:r).append(c));s.append(l,r)})}
 function render(anim){document.documentElement.lang=eu()?'eu':'es';const m=$('#main'),a=document.activeElement,fk='button,input,select',ix=a&&m.contains(a)&&!anim?[...m.querySelectorAll(fk)].indexOf(a):-1,nt=$('#nt')?.value;
  if(view!=='fokua'){const h=R[view]();document.body.dataset.v=view;azken=view;const SC={};if(!anim)m.querySelectorAll('[data-sc]').forEach(x=>SC[x.dataset.sc]=x.scrollTop);m.innerHTML=h;if(desk())macRender(m,SC,anim);if(nt&&$('#nt'))$('#nt').value=nt;m.classList.remove('sar');if(anim){void m.offsetWidth;m.classList.add('sar')}if(ix>=0)m.querySelectorAll(fk)[ix]?.focus({preventScroll:true})}
- nav();fokua();argia();$('meta[name=theme-color]').content=view==='fokua'?'#2b3468':'#fcfbfc'}
+ nav();fokua();argia()}
 const hash=()=>'#'+view+(view==='gaiprop'&&MI?'/'+MI:view==='irakasgaia'||view==='proiektua'?'/'+irkI:view==='ordutegia'?'/'+ordI:isCal()&&date!==today()?'/'+date:'');
 function go(v,x,o={}){if(isCal()&&v===view&&(!x||x===date)&&!o.pop&&CAL.includes(v))return;const sv=view;if(x&&CAL.includes(v))date=x;if(v==='irakasgaia'||v==='proiektua')irkI=x||irkI;if(v==='ordutegia')ordI=x||ordI||'0';if(v==='lauhilekoa'&&sv!==v)termI=-1;if(v==='irakasgaia'&&sv!==v)showDone=false;
  MI=v==='gaiprop'&&x&&MZ()?.L[x]?x:'';if(v!=='planprop'&&PL?.mz)PL=null;view=v;if(isCal()){calV=v;try{localStorage.setItem('egunargi-egutegia',v)}catch{}}if(!o.pop&&location.hash!==hash())history.pushState(null,'',hash());render(true);if(v!=='fokua'&&sv!=='fokua')scrollTo(0,0);if(o.f!==false)(v==='fokua'?$('#foku h1'):$('#main h1'))?.focus({preventScroll:true})}
@@ -1190,6 +1192,11 @@ const AR=(()=>{const cb=Math.cbrt,lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4
  return{lab,hex,mix,LP,egoera,koloreak,S:new Float32Array(S),eguzki}})();
 /* gau: beti gaueko argia (Fokua) */
 const horma=gau=>`<div class="horma"${gau?' data-gau':''}><canvas class="arg"></canvas></div>`;
+/* telefonoaren goiko barra (ordua, bateria): iOSek pantaila osoko gainazalaren atzeko kolore lauarekin margotzen du.
+   Kolore hori argiaren goiko ertzarena bera izan dadin, neurtu eta jarri; CSSak ertza kolore horretan urtzen du, etenik gabe */
+function goiBat(){const s=$('#sar'),h=$('#has'),k=$('#foku'),e=s&&!s.bil?s:h&&h.querySelector('.horma')?h:k&&!k.hidden&&view==='fokua'?k:null,r=document.documentElement.style;let x='';
+ if(e){if(e===s&&s.orri_)x='#fcfbfc';else{const c=e.querySelector('.arg');if(c.goi_===undefined)c.goi_=argia.ertza(c);x=c.goi_}if(e.goi_!==x){e.goi_=x;e.style.background=x;e.style.setProperty('--goi',x)}}
+ if(r.backgroundColor!==x&&goiBat.x!==x){goiBat.x=x;r.background=x;document.body.style.background=x;$('meta[name=theme-color]').content=x||'#fcfbfc'}}
 const argia=(()=>{let gl=null,cv=null,U={},ber=0,bizi=false,hutsa=false,px=0,py=0,tx=0,ty=0,EG=null,EGt=0,K0=null,be=null,O=1,Tz=0;const M=640,geldi=matchMedia('(prefers-reduced-motion:reduce)'),FS=`precision highp float;varying vec2 u;uniform float T,O,Q;uniform vec2 B;uniform vec4 R,Z;uniform vec3 C[14],D[14],K[2];uniform float S[14];
 float q(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
 float E(float x){return exp(-x*x);}
@@ -1241,7 +1248,7 @@ void main(){vec2 p=R.xy+u*R.zw-vec2(.52,1.05);float v=dot(p,B),w=dot(p,vec2(-B.y
  const buelta=n=>{if(!$('canvas.arg')||hutsa){bizi=false;return}if(!document.hidden&&n-ber>(view==='fokua'&&!$('#sar')?46:28)){ber=n;marraztu()}requestAnimationFrame(buelta)};
  const hatza=e=>{const t=e.touches?.[0]||e;tx=(t.clientX/innerWidth-.5)*-.5;ty=(t.clientY/innerHeight-.5)*-.42+scrollY*.0011};
  addEventListener('pointermove',hatza,{passive:true});addEventListener('touchmove',hatza,{passive:true});addEventListener('scroll',()=>{ty=scrollY*.0011},{passive:true});
- const f=()=>{if(hutsa){eguneratu(performance.now());return}marraztu();if(hutsa)eguneratu(performance.now());if(!bizi&&!geldi.matches&&$('canvas.arg')){bizi=true;requestAnimationFrame(buelta)}};f.leku=leku;f.goi=c=>{try{const d=c.x.getImageData(2,2,1,1).data;return'#'+[...d].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')}catch{return'#6161ab'}};return f})();
+ const f=()=>{if(hutsa){eguneratu(performance.now());return}marraztu();if(hutsa)eguneratu(performance.now());if(!bizi&&!geldi.matches&&$('canvas.arg')){bizi=true;requestAnimationFrame(buelta)}goiBat()};f.leku=leku;f.ertza=c=>{try{const e=c.e;c.e=1;irudi(c,performance.now());const w=c.width,d=c.x.getImageData(0,1,w,1).data,o=[0,0,0];for(let i=0;i<w*4;i++)if(i%4<3)o[i%4]+=d[i]/w;c.e=e;if(e!=null&&e<1)irudi(c,performance.now());return'#'+o.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')}catch{return c.parentElement.hasAttribute('data-gau')?'#343f7a':getComputedStyle(document.documentElement).getPropertyValue('--z1').trim()||'#423a76'}};f.goi=c=>{try{const d=c.x.getImageData(2,2,1,1).data;return'#'+[...d].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('')}catch{return'#6161ab'}};return f})();
 
 
 /* ================= GAUR: eguneko pantaila, erdigunea ================= */
@@ -2687,17 +2694,17 @@ function sarrera(){const d=today(),[ag]=agurra(),n=izena(),w=aste(d);let lehen=t
  s.innerHTML=`${horma()}<div class="bel"></div><canvas class="orri" aria-hidden="true"></canvas><div class="goi"><span>${egL(d)}</span><span>${w?L(w+'. astea','Semana '+w)+(trinkoD(d)?L(', trinkoa',', intensiva'):''):''}</span></div><div class="beh_"><h1 class="agur im" aria-label="${esc(ag+(n?', '+n:''))}"></h1>${egunLerro(d)}<div class="oin"><p><b>${dL(d)}</b>${esc(eguneko())}</p>${lehen?`<button class="btn">${L('Sartu','Entrar')}</button>`:''}</div></div>`;
  document.body.append(s);const H1=s.querySelector('.agur'),neur=()=>{const[l,z]=lerroak(ag,n,H1.parentElement.clientWidth);H1.style.fontSize=z.toFixed(1)+'px';H1.innerHTML=l.map(t=>`<span class="le" aria-hidden="true">${t}</span>`).join('')};
  neur();if(!document.fonts.check('400 100px Imbue'))document.fonts.load('400 100px Imbue').then(()=>s.isConnected&&neur());
- const kol_=x=>$('meta[name=theme-color]').content=x;let zab=!mugi.matches;kol_('#fcfbfc');
+ let zab=!mugi.matches;s.orri_=zab;
  /* gauetik eguneko argira */
  const cn=s.querySelector('.arg'),t0=performance.now(),D_=mugi.matches?1:lehen?3600:2000;cn.e=mugi.matches?1:0;const arg=()=>{if(!s.isConnected)return;const q=Math.min(1,(performance.now()-t0)/D_);cn.e=1-(1-q)**3;if(q<1)requestAnimationFrame(arg)};requestAnimationFrame(arg);argia();
- if(zab)leihoa(s,!lehen,()=>{zab=false;if(!joan)kol_(argia.goi(cn))});else{s.querySelector('.orri').remove();kol_(argia.goi(cn))}
+ if(zab)leihoa(s,!lehen,()=>{zab=false;s.orri_=false;if(!joan)goiBat()});else s.querySelector('.orri').remove();
  $('#app').inert=true;s.tabIndex=-1;s.focus({preventScroll:true});
- let joan=false;const irten=()=>{if(joan)return;joan=true;clearTimeout(au);$('#app').inert=view==='fokua';kol_(view==='fokua'?'#2b3468':'#fcfbfc');const c=$('#txa'),ez=()=>{s.remove();argia()};s.style.pointerEvents='none';
+ let joan=false;const irten=()=>{if(joan)return;joan=true;clearTimeout(au);$('#app').inert=view==='fokua';s.bil=true;goiBat();const c=$('#txa'),ez=()=>{s.remove();argia()};s.style.pointerEvents='none';
   if(view!=='gaur'||!c||mugi.matches||zab||scrollY>40){if(zab)s.querySelectorAll('.goi,.beh_').forEach(x=>x.hidden=true);const a=s.animate([{opacity:1},{opacity:0}],{duration:mugi.matches?1:420,easing:'ease',fill:'forwards'});a.onfinish=ez;return}
   /* argia gaurko txartelean biltzen da: eguna eta lerroa beren tokira doaz, agurra joan eta data agertzen da */
   const W=innerWidth,H=innerHeight,r=c.getBoundingClientRect(),ez_='cubic-bezier(.7,0,.12,1)',o={duration:980,easing:ez_,fill:'forwards'},nora=(a,b)=>{const p=a.getBoundingClientRect(),q=b.getBoundingClientRect();return[q.left-p.left,q.top-p.top,q.width/p.width]};
   s.animate([{clipPath:'inset(0 0 0 0 round 0px)'},{clipPath:`inset(${r.top}px ${W-r.right}px ${H-r.bottom}px ${r.left}px round 24px)`}],o);
-  s.style.background='none';cn.b=argia.leku(c.querySelector('.arg'));const an=s.querySelector('.horma').animate([{transform:'none'},{transform:`translate(${r.left-2}px,${r.top-2}px) scale(${(r.width+4)/W},${(r.height+4)/H*1.03})`}],o),bil=()=>{if(!s.isConnected)return;cn.bt=an.effect.getComputedTiming().progress??1;requestAnimationFrame(bil)};bil();
+  s.style.background='none';s.classList.add('bil');cn.b=argia.leku(c.querySelector('.arg'));const an=s.querySelector('.horma').animate([{transform:'none'},{transform:`translate(${r.left-2}px,${r.top-2}px) scale(${(r.width+4)/W},${(r.height+4)/H*1.03})`}],o),bil=()=>{if(!s.isConnected)return;cn.bt=an.effect.getComputedTiming().progress??1;requestAnimationFrame(bil)};bil();
   const eg=s.querySelector('.goi span'),[ex,ey]=nora(eg,c.querySelector('.egn_ span'));eg.animate([{transform:'none'},{transform:`translate(${ex}px,${ey}px)`}],o);
   const ma=s.querySelector('.ma'),[mx,my,mk]=nora(ma,c.querySelector('.egz'));ma.style.animation='none';ma.animate([{transform:'none',opacity:1},{transform:`translate(${mx}px,${my}px) scaleX(${mk})`,opacity:.76}],o);
   H1.querySelectorAll('i').forEach((x,i)=>x.animate([{transform:'none',opacity:1},{transform:'translateY(-60%)',opacity:0}],{duration:300,delay:i*7,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}));

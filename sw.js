@@ -1,4 +1,4 @@
-const C='atondu-23',F=["./", "index.html", "manifest.webmanifest", "imbue.woff2", "figtree.woff2", "icono-180.png?v=23", "icono-192.png?v=23", "icono-512.png?v=23", "icono-maskable-512.png?v=23"];
+const C='atondu-24',F=["./", "index.html", "manifest.webmanifest", "imbue.woff2", "figtree.woff2", "icono-180.png?v=24", "icono-192.png?v=24", "icono-512.png?v=24", "icono-maskable-512.png?v=24"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^(cuatri|egunargi|atondu)-/.test(x)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // sarearekin bertsio berria (gehienez 2,5 s itxaronda); sarerik gabe, gordetakoa
